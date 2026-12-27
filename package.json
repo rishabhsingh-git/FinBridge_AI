@@ -1,0 +1,45 @@
+{
+  "name": "fin-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "FinBridge — AI-powered accounting collaboration platform",
+  "workspaces": [
+    "apps/*",
+    "libs/*"
+  ],
+  "scripts": {
+    "build": "nx run-many --target=build --all",
+    "predev": "pnpm exec tsc -p libs/types/tsconfig.json",
+    "dev": "nx run-many --target=serve --projects=api,web --parallel=2",
+    "dev:api": "nx serve api",
+    "dev:web": "nx serve web",
+    "setup:ai": "cd apps/ai && py -3.10 -m venv .venv && .venv\\Scripts\\pip install -r requirements.txt",
+    "dev:ai": "cd apps/ai && .venv\\Scripts\\python -m uvicorn app.main:app --reload --port 8001",
+    "lint": "nx run-many --target=lint --all",
+    "typecheck": "nx run-many --target=typecheck --all",
+    "db:migrate": "cd libs/db && pnpm migration:run",
+    "db:seed": "cd libs/db && pnpm seed",
+    "docker:up": "docker compose --profile full up -d --build",
+    "docker:db:init": "docker compose --profile init run --rm db-init",
+    "docker:minio:init": "docker compose --profile init run --rm minio-init",
+    "docker:infra": "docker compose up -d postgres minio && docker compose --profile init run --rm minio-init",
+    "docker:db:init:build": "docker compose --profile init build --no-cache db-init",
+    "docker:clean": "docker builder prune -af",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md}\""
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "nx": "20.3.0",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "tslib": "^2.8.1"
+  }
+}

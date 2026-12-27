@@ -1,0 +1,105 @@
+# =====================================================
+# Root .dockerignore — keeps Docker build context lean
+# Applies to all `docker build` / `docker compose build`
+# calls executed from the repo root.
+# =====================================================
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Dependencies (each Dockerfile installs its own)
+node_modules
+**/node_modules
+.pnpm-store
+**/.pnpm-store
+
+# Build outputs (always rebuilt inside the image)
+dist
+**/dist
+build
+**/build
+.next
+**/.next
+out
+**/out
+*.tsbuildinfo
+**/*.tsbuildinfo
+
+# Nx cache / workspace data
+.nx
+**/.nx
+
+# Environment files (NEVER bake secrets into images)
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+
+# Logs
+*.log
+**/*.log
+logs
+
+# IDE / editors
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Claude Code / AI assistant state
+.claude
+.cursor
+.aider*
+
+# Python caches
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.pytest_cache
+**/.mypy_cache
+**/.ruff_cache
+**/.venv
+**/venv
+**/*.egg-info
+
+# Test / coverage
+coverage
+**/coverage
+.coverage
+htmlcov
+.nyc_output
+
+# Local Docker volumes / persisted data
+.data
+postgres-data
+minio-data
+db-data
+uploads
+
+# Docs not needed at runtime (keep small README inside image if needed)
+DEMO_GUIDE.md
+DEPLOY.md
+docs/
+*.drawio
+
+# Secrets / certs
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+secrets/
+credentials.json
+
+# Misc
+*.tmp
+*.bak
+.turbo
